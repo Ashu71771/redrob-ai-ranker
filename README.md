@@ -1,40 +1,297 @@
-# AI-Driven Candidate Discovery & Ranking System
+<!-- ========================================================= -->
+<!--                        BANNER                             -->
+<!-- ========================================================= -->
 
-An intelligent, two-stage AI recruiting pipeline designed to filter, score, and rank a talent pool of 100,000 candidates for the **Senior AI Engineer (Founding Team)** role at Redrob AI. 
+<p align="center">
+  <img src="assets/banner.png" alt="RedRob AI Ranker Banner" width="100%">
+</p>
 
-Unlike traditional Applicant Tracking Systems (ATS) that blindly count keywords, this architecture employs conceptual semantic search and rule-based behavioral logic to evaluate candidates exactly like an elite technical recruiter—filtering out keyword stuffers and exposing hidden gems.
+<h1 align="center">
+AI Recruiter Challenge – Intelligent Candidate Discovery
+</h1>
 
----
-
-## 🚀 Core Architecture (100% Local & Rule-Compliant)
-
-This system was built specifically to comply with the Hackathon's strict **offline compute constraints** (≤ 5 minutes wall-clock, ≤ 16 GB RAM, CPU only, No Network). 
-
-It operates as a **Two-Stage Hybrid Retrieval & Evaluation Pipeline**:
-
-1. **Stage 1: Dense Semantic Filtering (Pre-computation)**
-   * Candidates are converted into dense vector embeddings using a local `all-MiniLM-L6-v2` transformer and stored in a persistent local ChromaDB database. 
-   * This stage acts as our wide net, performing immediate cosine-similarity filtering to narrow the 100,000 candidates down to the top 200 prospects.
-
-2. **Stage 2: The "Recruiter Brain" (Local Ranker)**
-   * The final ranking step runs completely offline, processing the top candidates in under 5 seconds.
-   * **Avoiding the Trap:** Actively applies a mathematical penalty to candidates whose recent job titles indicate keyword-stuffing (e.g., "Marketing" or "HR" with AI keywords).
-   * **Behavioral Multipliers:** Programmatically factors in platform health metadata (`redrob_signals`)—rewarding high GitHub activity while penalizing poor recruiter response rates and interview abandonment.
-   * **Dynamic Reasoning:** Generates specific, non-templated reasoning strings based on the candidate's actual data, entirely without the use of an LLM.
+<p align="center">
+Semantic Search • Hybrid Ranking • Explainable Recommendations
+</p>
 
 ---
 
-## 📂 Repository Structure
+# 🎥 Demo
+
+### ⚡ Quick Demo
+
+
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Demo GIF" width="900">
+</p>
+
+---
+
+### 📺 Complete Demo Video
+
+🎥 **Watch the complete walkthrough here -:**
+
+>`https://www.youtube.com/watch?v=Qs1JqXKKJBM`
+
+---
+
+# 📖 Overview
+
+Recruiters often miss highly qualified candidates because traditional Applicant Tracking Systems rely heavily on keyword matching.
+
+Our solution combines **semantic search** with a **hybrid heuristic ranking engine** to identify candidates based on their overall relevance rather than simple keyword overlap.
+
+The system retrieves semantically relevant profiles, evaluates them using recruiter-inspired scoring logic, and generates an explainable **Top 100 ranked shortlist** ready for submission.
+
+---
+
+# 🎯 Problem Statement
+
+Build an intelligent candidate ranking system that:
+
+- Understands the intent of a Job Description
+- Retrieves semantically relevant candidates
+- Evaluates candidate quality using multiple recruiter signals
+- Produces an explainable Top 100 ranked shortlist
+
+---
+
+# 💡 Our Solution
+
+Instead of relying only on resume keywords, our pipeline combines:
+
+- 🧠 Semantic Retrieval using **all-MiniLM-L6-v2**
+- 🔍 4-Query Ensemble Search with **ChromaDB**
+- ⚖ Hybrid Heuristic Ranking
+- 🚩 Honeypot & Profile Validation
+- 💬 Explainable Candidate Reasoning
+
+This allows the system to rank candidates the way an experienced recruiter evaluates real-world fit.
+
+---
+# ✨ Why Our Solution?
+
+| Traditional Candidate Matching | Our Solution |
+|-------------------------------|--------------|
+| Keyword-based matching | Semantic understanding using MiniLM embeddings |
+| Single-query retrieval | 4-query ensemble retrieval |
+| Similarity score only | Hybrid recruiter-inspired ranking |
+| Easy to fool with misleading profiles | Honeypot & profile validation |
+| Black-box recommendations | Explainable ranking with reasoning |
+
+---
+
+# 🏗️ System Architecture
+
+<p align="center">
+    <img src="assets/architecture.png" width="900">
+</p>
+
+Our solution follows a **two-stage architecture** that separates semantic retrieval from heuristic ranking, enabling fast, scalable, and explainable candidate recommendations.
+
+-----
+
+# 📂 Repository Structure
 
 ```text
-ai-recruiter/
-├── chroma_data/                 # Persistent local vector database (Pre-computed index)
-├── Dataset/                     # Cleaned data directory
-│   ├── candidates.jsonl         # Anonymized candidate data (100,000 records)
-│   ├── job_description.docx     # Target role documentation
-│   └── submission.csv           # Final ranked output generated by the AI
-├── .gitignore                   # Safe configuration ignoring heavy/cache files
-├── 1_data_prep.py               # (Optional) Data parsing and text-formatting utility
-├── 2_retrieval.py               # Local Vector database builder (Pre-computation step)
-├── 3_local_ranker.py            # Offline Behavioral Ranker & CSV Generator (Final Step)
-└── requirements.txt             # Minimal project dependencies
+redrob-ai-ranker/
+│
+├── chroma_data/
+├── Dataset/
+│   ├── candidates.jsonl
+│   ├── job_description.docx
+│   ├── retrieval_pool.json
+│   ├── sample_candidates.json
+│   ├── validate_submission.py
+│   └── Zero_flux.csv
+│
+├── 1_data_prep.py
+├── 2_retrieval.py
+├── 3_local_ranker.py
+├── requirements.txt
+└── README.md
+```
+
+---
+
+# 🛠️ Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Core Development |
+| all-MiniLM-L6-v2 | Semantic Embeddings |
+| Sentence Transformers | Embedding Generation |
+| ChromaDB | Vector Database |
+| Pandas & NumPy | Data Processing |
+| Scikit-learn | ML Utilities |
+
+---
+# 🚀 Getting Started
+
+## 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/Ashu71771/redrob-ai-ranker.git
+cd redrob-ai-ranker
+```
+
+---
+
+## 2️⃣ Create & Activate Virtual Environment
+
+### Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+---
+
+## 3️⃣ Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# ▶️ Run the Project
+
+### Generate Candidate Rankings
+
+```bash
+python 3_local_ranker.py
+```
+
+Generates the final ranked shortlist in:
+
+```
+Dataset/Zero_flux.csv
+```
+
+---
+
+### Validate Submission
+
+```bash
+python Dataset/validate_submission.py Dataset/Zero_flux.csv
+```
+
+✔ Ensures the generated submission follows the challenge format and ranking constraints.
+
+---
+
+# 📸 Project Showcase
+
+## 🏆 Top 25 Ranked Candidates
+
+> Final ranked shortlist generated by our hybrid ranking engine.
+
+<p align="center">
+<img src="assets/top25.png" width="900">
+</p>
+
+---
+
+## 🔍 Job Description Queries
+
+> Four semantic queries generated to maximize candidate retrieval coverage.
+
+<p align="center">
+<img src="assets/job_queries.png" width="900">
+</p>
+
+---
+
+## ⚖️ Candidate Scoring
+
+> Example showing how semantic relevance and recruiter-inspired heuristics combine into the final score.
+
+<p align="center">
+<img src="assets/scoring.png" width="900">
+</p>
+
+---
+
+## 🚩 Honeypot Detection
+
+> Detects misleading or suspicious profiles before final ranking.
+
+<p align="center">
+<img src="assets/honeypot.png" width="900">
+</p>
+
+---
+
+## 🏷️ Title Matching
+
+> Matches professional titles while identifying title-description inconsistencies.
+
+<p align="center">
+<img src="assets/title_matching.png" width="900">
+</p>
+
+---
+
+# 📈 Performance
+
+| Metric | Result |
+|---------|--------|
+| Candidate Dataset | ~100,000 Profiles |
+| Embedding Model | all-MiniLM-L6-v2 |
+| Vector Database | ChromaDB |
+| Retrieval Strategy | 4-Query Ensemble |
+| Online Ranking | **< 5 Seconds** |
+| Output | Top 100 Explainable Rankings |
+
+---
+
+# 🌟 Key Highlights
+
+- ✅ Semantic search instead of keyword matching
+- ✅ 4-query ensemble retrieval
+- ✅ Recruiter-inspired hybrid ranking
+- ✅ Honeypot & profile validation
+- ✅ Dynamic ranking explanations
+- ✅ Fast, scalable, and explainable pipeline
+
+---
+
+# 👥 Team Zero Flux
+
+- **Abhishek Anand**
+- **Aashlesh P**
+
+---
+
+# 🚀 Future Improvements
+
+- LLM-assisted recruiter feedback
+- Adaptive ranking based on recruiter interactions
+- Real-time candidate indexing
+- Personalized hiring preferences
+
+---
+
+# 📜 License
+
+This project was developed as part of the **RedRob Data & AI Challenge** for educational and evaluation purposes.
+
+---
+
+<div align="center">
+
+### ⭐ If you found this project interesting, consider giving the repository a star!
+
+**Built with ❤️ by Team Zero Flux**
+
+</div>
